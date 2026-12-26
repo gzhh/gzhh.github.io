@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <title>
+  【阅读笔记】Understanding Distributed Systems · JoeyGao&#39;s blog
+</title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
@@ -30,38 +34,44 @@
 
 
 
-  <title>JoeyGao&#39;s blog</title>
 
-  
-  <link rel="canonical" href="https://blog.joeygao.com/posts/understanding-distributed-systems/">
-  
-
-  <link rel="preload" href="/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://blog.joeygao.com/posts/understanding-distributed-systems/">
 
 
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.6b1a4fbc48955b72aea7913e43fabeb45e8bc120da5aa41b598dd33adcac4b59.css" integrity="sha256-axpPvEiVW3Kup5E&#43;Q/q&#43;tF6LwSDaWqQbWY3TOtysS1k=" crossorigin="anonymous" media="screen" />
-
-
-
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
+  
+  <link rel="stylesheet" href="/css/coder.min.38c4552ac40f9ae3408bad40358f654ebd8804412fe74ed56f2d6c8a7af82dd3.css" integrity="sha256-OMRVKsQPmuNAi61ANY9lTr2IBEEv507Vby1sinr4LdM=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.39e41a7f16bdf8cb16e43cae7d714fa1016f1d2d2898a5b3f27f42c9979204e2.css" integrity="sha256-OeQafxa9&#43;MsW5DyufXFPoQFvHS0omKWz8n9CyZeSBOI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.a00e6364bacbc8266ad1cc81230774a1397198f8cfb7bcba29b7d6fcb54ce57f.css" integrity="sha256-oA5jZLrLyCZq0cyBIwd0oTlxmPjPt7y6KbfW/LVM5X8=" crossorigin="anonymous" media="screen" />
   
 
 
 
-   
+ 
+  
+    
+    <link rel="stylesheet" href="/css/reading.min.5ab3c7697bc90158ed4639a028a5abaeae8fa552e9cdf6706a0496be40dcafa1.css" integrity="sha256-WrPHaXvJAVjtRjmgKKWrrq6PpVLpzfZwagSWvkDcr6E=" crossorigin="anonymous" media="screen" />
+  
 
 
 
 
-  <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
 
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -71,16 +81,14 @@
 <link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
 
 
-  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="JoeyGao's blog" />
 
 
-  <meta name="generator" content="Hugo 0.131.0">
 
 
-  
+
+
 
 </head>
-
 
 
 
@@ -91,7 +99,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -99,27 +107,29 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
-    <a class="navigation-title" href="/">
+    
+    <a class="navigation-title" href="https://blog.joeygao.com/">
       JoeyGao&#39;s blog
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/posts/">Posts</a>
+              <a class="navigation-link " href="/posts/">Posts</a>
             </li>
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/read/">Read</a>
+              <a class="navigation-link " href="/read/">Read</a>
             </li>
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/about/">About</a>
+              <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
@@ -145,25 +155,25 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2022-08-15T00:30:07&#43;08:00">
                 August 15, 2022
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               6-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
     <a href="/categories/read/">Read</a>
       <span class="separator">•</span>
     <a href="/categories/distributedsystems/">DistributedSystems</a></div>
 
           <div class="tags">
-  <i class="fa fa-tag" aria-hidden="true"></i>
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
     <span class="tag">
       <a href="/tags/distributedsystems/">DistributedSystems</a>
     </span></div>
@@ -171,7 +181,7 @@
         </div>
       </header>
 
-      <div>
+      <div class="post-content">
         
         <div>
     <h2>Table Of Contents</h2>
@@ -236,7 +246,8 @@
 <h2 id="1-introduction">
   1. Introduction
   <a class="heading-link" href="#1-introduction">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>设计、搭建、操作分布式系统的挑战主要可以从以下几个方面来展开</p>
@@ -250,13 +261,15 @@
 <h2 id="part-i-communication">
   Part I: Communication
   <a class="heading-link" href="#part-i-communication">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <h3 id="2-reliable-links">
   2. Reliable links
   <a class="heading-link" href="#2-reliable-links">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>使用 TCP 传输层协议，在 IP 的基础上为两个进程提供可靠的通信通道。</p>
@@ -271,7 +284,8 @@ TCP 三次握手的引入。</p>
 <h3 id="3-secure-links">
   3. Secure links
   <a class="heading-link" href="#3-secure-links">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>在应用层和传输层之间引入 TLS 层来确保数据通信的安全性。</p>
@@ -284,7 +298,8 @@ TCP 三次握手的引入。</p>
 <h3 id="4-discovery">
   4. Discovery
   <a class="heading-link" href="#4-discovery">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>使用 DNS 来解析服务的 IP 地址。</p>
@@ -292,7 +307,8 @@ TCP 三次握手的引入。</p>
 <h3 id="5-apis">
   5. APIs
   <a class="heading-link" href="#5-apis">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>使用 HTTP API（或 RPC）等请求响应这样的同步方式来实现客户端和服务端的通信。</p>
@@ -308,36 +324,40 @@ TCP 三次握手的引入。</p>
 <h2 id="part-ii-coordination">
   Part II: Coordination
   <a class="heading-link" href="#part-ii-coordination">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <h3 id="8-time">
   8. Time
   <a class="heading-link" href="#8-time">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>Physical clocks 物理时钟</strong>
 <strong>Logical clocks 逻辑时钟</strong>
 <strong>Vector clocks 向量时钟</strong></p>
 <p>参考：
-<a href="https://www.raychase.net/5768">时钟介绍</a></p>
+<a href="https://www.raychase.net/5768"  class="external-link" target="_blank" rel="noopener">时钟介绍</a></p>
 <h3 id="9-leader-election">
   9. Leader election
   <a class="heading-link" href="#9-leader-election">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>Raft</strong></p>
 <p>参考：</p>
 <ul>
-<li><a href="https://raft.github.io/">The Raft Consensus Algorithm</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Raft_(algorithm)">Raft algorithm</a></li>
+<li><a href="https://raft.github.io/"  class="external-link" target="_blank" rel="noopener">The Raft Consensus Algorithm</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Raft_%28algorithm%29"  class="external-link" target="_blank" rel="noopener">Raft algorithm</a></li>
 </ul>
 <h3 id="10-replication">
   10. Replication
   <a class="heading-link" href="#10-replication">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>数据复制技术是构建分布式系统的基础环节，主要有两个原因：</p>
@@ -349,12 +369,12 @@ TCP 三次握手的引入。</p>
 <p><strong>状态机复制 State machine replication</strong></p>
 <p>参考：</p>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/State_machine_replication">State machine replication</a></li>
+<li><a href="https://en.wikipedia.org/wiki/State_machine_replication"  class="external-link" target="_blank" rel="noopener">State machine replication</a></li>
 </ul>
 <p><strong>分布式共识 Consensus</strong></p>
 <p>参考：</p>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Consensus_(computer_science)">Consensus</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Consensus_%28computer_science%29"  class="external-link" target="_blank" rel="noopener">Consensus</a></li>
 </ul>
 <p><strong>一致性模型 Consistency models</strong></p>
 <ul>
@@ -376,7 +396,7 @@ TCP 三次握手的引入。</p>
 </li>
 <li>CAP 理论
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/CAP_theorem">CAP theorem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/CAP_theorem"  class="external-link" target="_blank" rel="noopener">CAP theorem</a></li>
 <li>总结为：strong consistency, availability and partition tolerance: pick two out of three. In reality, the choice really is only between strong consistency and availability, as network faults are a given and can’t be avoided.</li>
 <li>CAP 理论的扩展：PACELC 理论</li>
 </ul>
@@ -390,14 +410,16 @@ TCP 三次握手的引入。</p>
 <h3 id="11-coordination-avoidance">
   11. Coordination avoidance
   <a class="heading-link" href="#11-coordination-avoidance">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>There is a tradeoff between consistency and availability/performance. In other words, to build scalable and available systems, coordination needs to be minimized.</p>
 <h3 id="12--transactions">
   12 . Transactions
   <a class="heading-link" href="#12--transactions">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>ACID</strong></p>
@@ -419,7 +441,8 @@ TCP 三次握手的引入。</p>
 <h3 id="13-asynchronous-transactions">
   13. Asynchronous transactions
   <a class="heading-link" href="#13-asynchronous-transactions">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>2PC 是一种同步阻塞协议，会有很多问题，为了解决这些问题，所以引入了异步事务。</p>
@@ -428,7 +451,7 @@ TCP 三次握手的引入。</p>
 <li>具体实现可以参考消息中间件，比如 Kafka</li>
 </ul>
 <p><strong>Saga</strong></p>
-<p>参考：<a href="https://microservices.io/patterns/data/saga.html">Pattern: Saga</a></p>
+<p>参考：<a href="https://microservices.io/patterns/data/saga.html"  class="external-link" target="_blank" rel="noopener">Pattern: Saga</a></p>
 <p><strong>总结</strong></p>
 <p>两个关键点</p>
 <ul>
@@ -438,26 +461,30 @@ TCP 三次握手的引入。</p>
 <h2 id="part-iii-scalability">
   Part III: Scalability
   <a class="heading-link" href="#part-iii-scalability">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>在百万级的并发访问系统中，需要可伸缩性系统的支持。</p>
 <h3 id="14-http-caching">
   14. HTTP caching
   <a class="heading-link" href="#14-http-caching">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <h3 id="15-content-delivery-networks">
   15. Content delivery networks
   <a class="heading-link" href="#15-content-delivery-networks">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <h3 id="16-partitioning">
   16. Partitioning
   <a class="heading-link" href="#16-partitioning">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>Partition 的复杂性</p>
@@ -476,13 +503,14 @@ TCP 三次握手的引入。</p>
 </ul>
 <p>Hash 分区 Hash partitioning</p>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Consistent_hashing">consistent hashing</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Consistent_hashing"  class="external-link" target="_blank" rel="noopener">consistent hashing</a></li>
 <li>与 Range partitioning 相关，Hash partitioning 最主要的缺点是会失去数据的排序顺序</li>
 </ul>
 <h3 id="17-file-storage">
   17. File storage
   <a class="heading-link" href="#17-file-storage">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>静态文件存储</p>
@@ -493,7 +521,8 @@ TCP 三次握手的引入。</p>
 <h3 id="18-network-load-balancing">
   18. Network load balancing
   <a class="heading-link" href="#18-network-load-balancing">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>负载均衡器的核心特性：</p>
@@ -527,7 +556,8 @@ TCP 三次握手的引入。</p>
 <h3 id="19-data-storage">
   19. Data storage
   <a class="heading-link" href="#19-data-storage">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>Relication</strong></p>
@@ -543,7 +573,8 @@ TCP 三次握手的引入。</p>
 <h3 id="20-caching">
   20. Caching
   <a class="heading-link" href="#20-caching">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>Policies</strong></p>
@@ -563,7 +594,8 @@ TCP 三次握手的引入。</p>
 <h3 id="21-microservices">
   21. Microservices
   <a class="heading-link" href="#21-microservices">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>当系统变得越来越庞大时，往往需要从单体应用架构迁移到微服务架构。</p>
@@ -610,7 +642,8 @@ TCP 三次握手的引入。</p>
 <h3 id="22-control-planes-and-data-planes">
   22. Control planes and data planes
   <a class="heading-link" href="#22-control-planes-and-data-planes">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>可以将 API gateway 划分为 data plane 和 control plane</p>
@@ -636,7 +669,8 @@ TCP 三次握手的引入。</p>
 <h3 id="23-messaging">
   23. Messaging
   <a class="heading-link" href="#23-messaging">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>消息中间件在分布式系统中能起到很好的解耦效果，消息中间件通信风格有以下几种：</p>
@@ -691,7 +725,8 @@ TCP 三次握手的引入。</p>
 <h2 id="part-iv-resiliency">
   Part IV: Resiliency
   <a class="heading-link" href="#part-iv-resiliency">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>因为系统不可避免的可能会发生故障，那么当系统出现故障时，就需要更快的去探测、响应、修复问题。</p>
@@ -699,7 +734,8 @@ TCP 三次握手的引入。</p>
 <h3 id="24-common-failure-causes">
   24. Common failure causes
   <a class="heading-link" href="#24-common-failure-causes">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>一些常见造成系统故障的根本原因：</p>
@@ -717,7 +753,8 @@ TCP 三次握手的引入。</p>
 <h3 id="25-redundancy">
   25. Redundancy
   <a class="heading-link" href="#25-redundancy">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>冗余可以增加系统的可用性</p>
@@ -731,7 +768,8 @@ TCP 三次握手的引入。</p>
 <h3 id="26-fault-isolation">
   26. Fault isolation
   <a class="heading-link" href="#26-fault-isolation">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>对于高度关联的系统，我们不能使用冗余来容错。但是可以使用 partition 来进行故障隔离。</p>
@@ -746,7 +784,8 @@ TCP 三次握手的引入。</p>
 <h3 id="27-downstream-resiliency">
   27. Downstream resiliency
   <a class="heading-link" href="#27-downstream-resiliency">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>为了保护服务不受下游依赖的影响，我们在以下这些方面做工作，来提高系统的弹性能力</p>
@@ -769,7 +808,8 @@ TCP 三次握手的引入。</p>
 <h3 id="28-upstream-resiliency">
   28. Upstream resiliency
   <a class="heading-link" href="#28-upstream-resiliency">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>保护服务不受上游依赖的影响</p>
@@ -787,13 +827,15 @@ TCP 三次握手的引入。</p>
 <h2 id="part-v-maintainability">
   Part V Maintainability
   <a class="heading-link" href="#part-v-maintainability">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <h3 id="29-testing">
   29. Testing
   <a class="heading-link" href="#29-testing">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p><strong>Scope 范围</strong></p>
@@ -826,7 +868,8 @@ TCP 三次握手的引入。</p>
 <h3 id="30-continuous-delivery-and-deployment">
   30. Continuous delivery and deployment
   <a class="heading-link" href="#30-continuous-delivery-and-deployment">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>持续发布部署的几个阶段</p>
@@ -839,7 +882,8 @@ TCP 三次握手的引入。</p>
 <h3 id="31-monitoring">
   31. Monitoring
   <a class="heading-link" href="#31-monitoring">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>监控系统需要关注的点：</p>
@@ -858,7 +902,8 @@ TCP 三次握手的引入。</p>
 <h3 id="32-observability">
   32. Observability
   <a class="heading-link" href="#32-observability">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>Observability is a superset of monitoring</p>
@@ -869,17 +914,19 @@ TCP 三次握手的引入。</p>
 <h3 id="33-manageability">
   33. Manageability
   <a class="heading-link" href="#33-manageability">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <p>将敏感的配置信息从代码中抽离出来，放到单独的配置中心</p>
 <h2 id="reference">
   Reference
   <a class="heading-link" href="#reference">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p><a href="https://www.goodreads.com/book/show/56977420-understanding-distributed-systems">Understanding Distributed Systems</a></p>
+<p><a href="https://www.goodreads.com/book/show/56977420-understanding-distributed-systems"  class="external-link" target="_blank" rel="noopener">Understanding Distributed Systems</a></p>
 
       </div>
 
@@ -890,7 +937,7 @@ TCP 三次握手的引入。</p>
 
         <div id="disqus_thread"></div>
 <script>
-    window.disqus_config = function () {
+  window.disqus_config = function () {
     
     
     
@@ -905,9 +952,18 @@ TCP 三次握手的引入。</p>
         s.setAttribute('data-timestamp', +new Date());
         (d.head || d.body).appendChild(s);
     })();
+    
+    document.addEventListener('themeChanged', function (e) { 
+        if (document.readyState == 'complete') {
+          DISQUS.reset({ reload: true, config: disqus_config });
+        }
+    });
 </script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+        
+        
+        
+        
+
         
         
       </footer>
@@ -928,7 +984,7 @@ TCP 三次握手的引入。</p>
      Joey Gao 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -936,16 +992,39 @@ TCP 三次握手的引入。</p>
   </main>
 
   
+
   
-  <script src="/js/coder.min.236049395dc3682fb2719640872958e12f1f24067bb09c327b233e6290c7edac.js" integrity="sha256-I2BJOV3DaC&#43;ycZZAhylY4S8fJAZ7sJwyeyM&#43;YpDH7aw="></script>
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
+
+
+  
   
 
 
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

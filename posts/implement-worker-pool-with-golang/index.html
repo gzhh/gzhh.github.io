@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <title>
+  使用 Golang 实现 worker pool · JoeyGao&#39;s blog
+</title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
@@ -9,21 +13,21 @@
 
 
 <meta name="author" content="Joey Gao">
-<meta name="description" content="介绍 Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
-简单实现 package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.GET(&#34;/ping&#34;, func(c *gin.Context) { go produce(time.Now().UnixMilli()) c.">
+<meta name="description" content="介绍 Link to heading Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
+简单实现 Link to heading package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.">
 <meta name="keywords" content="blog,developer,personal">
 
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="使用 Golang 实现 worker pool">
-  <meta name="twitter:description" content="介绍 Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
-简单实现 package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.GET(&#34;/ping&#34;, func(c *gin.Context) { go produce(time.Now().UnixMilli()) c.">
+  <meta name="twitter:description" content="介绍 Link to heading Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
+简单实现 Link to heading package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.">
 
 <meta property="og:url" content="https://blog.joeygao.com/posts/implement-worker-pool-with-golang/">
   <meta property="og:site_name" content="JoeyGao&#39;s blog">
   <meta property="og:title" content="使用 Golang 实现 worker pool">
-  <meta property="og:description" content="介绍 Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
-简单实现 package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.GET(&#34;/ping&#34;, func(c *gin.Context) { go produce(time.Now().UnixMilli()) c.">
+  <meta property="og:description" content="介绍 Link to heading Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。
+简单实现 Link to heading package main import ( &#34;fmt&#34; &#34;time&#34; &#34;github.com/gin-gonic/gin&#34; ) var mq chan int64 func init() { mq = make(chan int64, 10) } func produce(i int64) { time.Sleep(time.Second) mq &lt;- i } func consume() { for { i := &lt;-mq time.Sleep(time.Second) fmt.Printf(&#34;get i %d\n&#34;, i) } } func main() { go consume() r := gin.Default() r.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -33,38 +37,44 @@
 
 
 
-  <title>JoeyGao&#39;s blog</title>
 
-  
-  <link rel="canonical" href="https://blog.joeygao.com/posts/implement-worker-pool-with-golang/">
-  
-
-  <link rel="preload" href="/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://blog.joeygao.com/posts/implement-worker-pool-with-golang/">
 
 
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.6b1a4fbc48955b72aea7913e43fabeb45e8bc120da5aa41b598dd33adcac4b59.css" integrity="sha256-axpPvEiVW3Kup5E&#43;Q/q&#43;tF6LwSDaWqQbWY3TOtysS1k=" crossorigin="anonymous" media="screen" />
-
-
-
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
+  
+  <link rel="stylesheet" href="/css/coder.min.38c4552ac40f9ae3408bad40358f654ebd8804412fe74ed56f2d6c8a7af82dd3.css" integrity="sha256-OMRVKsQPmuNAi61ANY9lTr2IBEEv507Vby1sinr4LdM=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.39e41a7f16bdf8cb16e43cae7d714fa1016f1d2d2898a5b3f27f42c9979204e2.css" integrity="sha256-OeQafxa9&#43;MsW5DyufXFPoQFvHS0omKWz8n9CyZeSBOI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.a00e6364bacbc8266ad1cc81230774a1397198f8cfb7bcba29b7d6fcb54ce57f.css" integrity="sha256-oA5jZLrLyCZq0cyBIwd0oTlxmPjPt7y6KbfW/LVM5X8=" crossorigin="anonymous" media="screen" />
   
 
 
 
-   
+ 
+  
+    
+    <link rel="stylesheet" href="/css/reading.min.5ab3c7697bc90158ed4639a028a5abaeae8fa552e9cdf6706a0496be40dcafa1.css" integrity="sha256-WrPHaXvJAVjtRjmgKKWrrq6PpVLpzfZwagSWvkDcr6E=" crossorigin="anonymous" media="screen" />
+  
 
 
 
 
-  <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
 
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -74,16 +84,14 @@
 <link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
 
 
-  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="JoeyGao's blog" />
 
 
-  <meta name="generator" content="Hugo 0.131.0">
 
 
-  
+
+
 
 </head>
-
 
 
 
@@ -94,7 +102,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -102,27 +110,29 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
-    <a class="navigation-title" href="/">
+    
+    <a class="navigation-title" href="https://blog.joeygao.com/">
       JoeyGao&#39;s blog
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/posts/">Posts</a>
+              <a class="navigation-link " href="/posts/">Posts</a>
             </li>
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/read/">Read</a>
+              <a class="navigation-link " href="/read/">Read</a>
             </li>
           
             <li class="navigation-item">
-              <a class="navigation-link" href="/about/">About</a>
+              <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
@@ -148,25 +158,25 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2023-02-08T16:00:00&#43;08:00">
                 February 8, 2023
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               3-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
     <a href="/categories/concurrency/">Concurrency</a>
       <span class="separator">•</span>
     <a href="/categories/channel/">Channel</a></div>
 
           <div class="tags">
-  <i class="fa fa-tag" aria-hidden="true"></i>
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
     <span class="tag">
       <a href="/tags/golang/">Golang</a>
     </span></div>
@@ -174,19 +184,21 @@
         </div>
       </header>
 
-      <div>
+      <div class="post-content">
         
         <h2 id="介绍">
   介绍
   <a class="heading-link" href="#%e4%bb%8b%e7%bb%8d">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Golang 中的 Channel 可以用来处理并发，下面我们就使用 Channel 来实现一个并发异步任务 worker pool。</p>
 <h2 id="简单实现">
   简单实现
   <a class="heading-link" href="#%e7%ae%80%e5%8d%95%e5%ae%9e%e7%8e%b0">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>package main
@@ -234,7 +246,8 @@
 </span></span></code></pre></div><h2 id="优化">
   优化
   <a class="heading-link" href="#%e4%bc%98%e5%8c%96">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>maxWorkers 是最大并发数，JobQueue 为待执行 job 队列。</p>
@@ -389,21 +402,23 @@
 </span></span></code></pre></div><h2 id="命令行并发测试">
   命令行并发测试
   <a class="heading-link" href="#%e5%91%bd%e4%bb%a4%e8%a1%8c%e5%b9%b6%e5%8f%91%e6%b5%8b%e8%af%95">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>for i in {1..10}; do curl http://127.0.0.1:8081/do-job?id=$i ; done
 </span></span></code></pre></div><h2 id="ref">
   Ref
   <a class="heading-link" href="#ref">
-    <i class="fa fa-link" aria-hidden="true"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <ul>
-<li><a href="https://gobyexample.com/worker-pools">Go by Example: Worker Pools</a></li>
-<li><a href="https://gist.github.com/harlow/49318d54f45d29f1a77cc641faf14054">Worker pool to control concurrency and collect results</a></li>
-<li><a href="https://gist.github.com/harlow/dbcd639cf8d396a2ab73">Job queues in Golang</a></li>
-<li><a href="https://medium.com/@souravchoudhary0306/mastering-concurrent-processing-a-step-by-step-guide-to-building-a-scalable-worker-pool-in-go-54093074c612">Mastering Concurrent Processing: A Step-by-Step Guide to Building a Scalable Worker Pool in Go</a></li>
+<li><a href="https://gobyexample.com/worker-pools"  class="external-link" target="_blank" rel="noopener">Go by Example: Worker Pools</a></li>
+<li><a href="https://gist.github.com/harlow/49318d54f45d29f1a77cc641faf14054"  class="external-link" target="_blank" rel="noopener">Worker pool to control concurrency and collect results</a></li>
+<li><a href="https://gist.github.com/harlow/dbcd639cf8d396a2ab73"  class="external-link" target="_blank" rel="noopener">Job queues in Golang</a></li>
+<li><a href="https://medium.com/@souravchoudhary0306/mastering-concurrent-processing-a-step-by-step-guide-to-building-a-scalable-worker-pool-in-go-54093074c612"  class="external-link" target="_blank" rel="noopener">Mastering Concurrent Processing: A Step-by-Step Guide to Building a Scalable Worker Pool in Go</a></li>
 </ul>
 
       </div>
@@ -415,7 +430,7 @@
 
         <div id="disqus_thread"></div>
 <script>
-    window.disqus_config = function () {
+  window.disqus_config = function () {
     
     
     
@@ -430,9 +445,18 @@
         s.setAttribute('data-timestamp', +new Date());
         (d.head || d.body).appendChild(s);
     })();
+    
+    document.addEventListener('themeChanged', function (e) { 
+        if (document.readyState == 'complete') {
+          DISQUS.reset({ reload: true, config: disqus_config });
+        }
+    });
 </script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+        
+        
+        
+        
+
         
         
       </footer>
@@ -453,7 +477,7 @@
      Joey Gao 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -461,16 +485,39 @@
   </main>
 
   
+
   
-  <script src="/js/coder.min.236049395dc3682fb2719640872958e12f1f24067bb09c327b233e6290c7edac.js" integrity="sha256-I2BJOV3DaC&#43;ycZZAhylY4S8fJAZ7sJwyeyM&#43;YpDH7aw="></script>
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
+
+
+  
   
 
 
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

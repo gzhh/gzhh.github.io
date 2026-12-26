@@ -1,0 +1,30 @@
+/* 折叠相邻单元格的边框，统一内外线宽。 */
+body[class] article table:not(.lntable) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  border: 1px solid var(--table-grid-color, #000);
+}
+
+body.colorscheme-dark {
+  --table-grid-color: #dadada;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto {
+    --table-grid-color: #dadada;
+  }
+}
+
+#阅读记录 ~ table {
+  display: block;
+  overflow-x: auto;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+#阅读记录 ~ table :is(th, td) {
+  padding: 1rem 0.8rem;
+}
+
+/* 表头、状态、阅读方式和日期保持单行。 */
+#阅读记录 ~ table :is(th, td:nth-child(n + 4)) {
+  white-space: nowrap;
+}
